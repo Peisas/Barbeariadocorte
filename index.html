@@ -3,229 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOCORTE Barbearia | Estilo e Profissionalismo</title>
+    <title>DOCORTE Barbearia | Tabela de Preços</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
         :root {
-            --amarelo-dourado: #FFD700;
-            --preto-premium: #0a0a0a;
-            --preto-card: #141414;
+            --gold: #FFD700;
+            --dark: #0a0a0a;
+            --card: #161616;
         }
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: var(--preto-premium);
+            background-color: var(--dark);
             color: white;
             scroll-behavior: smooth;
         }
 
         h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
-        .text-gold { color: var(--amarelo-dourado); }
-        .bg-gold { background-color: var(--amarelo-dourado); }
-        
+
         .btn-premium {
-            background-color: var(--amarelo-dourado);
+            background-color: var(--gold);
             color: black;
             font-weight: bold;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
         }
 
         .btn-premium:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
         }
 
         .card-servico {
-            background: var(--preto-card);
+            background: var(--card);
             border: 1px solid #222;
             transition: all 0.3s ease;
             cursor: pointer;
         }
 
         .card-servico:hover {
-            border-color: var(--amarelo-dourado);
-            transform: translateY(-10px);
+            border-color: var(--gold);
+            background: #1c1c1c;
         }
 
-        .hero-overlay {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
-        }
-
-        /* Modal Styles */
         #modalAgendamento {
             display: none;
             background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(5px);
         }
 
         input, select {
-            background: #1a1a1a !important;
-            border: 1px solid #333 !important;
+            background: #222 !important;
+            border: 1px solid #444 !important;
             color: white !important;
-        }
-
-        .whatsapp-float {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #25d366;
-            color: white;
-            padding: 15px;
-            border-radius: 50%;
-            z-index: 100;
         }
     </style>
 </head>
 <body>
 
-    <header class="fixed w-full z-50 bg-black/90 border-b border-yellow-600/30 backdrop-blur-md">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-black tracking-tighter">
-                <span class="text-white">DO</span><span class="text-gold">CORTE</span>
+    <header class="fixed w-full z-50 bg-black/90 border-b border-yellow-600/20 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-black italic">
+                DOCORTE <span class="text-yellow-500">BARBEARIA</span>
             </div>
-            <div class="hidden md:flex items-center space-x-6">
-                <a href="tel:+556696612414" class="text-white font-semibold hover:text-gold transition">
-                    <i class="fa-solid fa-phone text-gold mr-2"></i>(66) 9661-2414
-                </a>
-                <button onclick="abrirModal('Geral')" class="btn-premium px-6 py-2 rounded-full text-sm">
-                    AGENDAR AGORA
-                </button>
-            </div>
+            <a href="tel:+556696612414" class="hidden md:block text-sm font-bold border-r border-zinc-700 pr-6 mr-6">
+                (66) 9661-2414
+            </a>
         </div>
     </header>
 
-    <section class="h-screen flex items-center justify-center hero-overlay relative text-center px-4">
-        <div data-aos="fade-up" data-aos-duration="1000">
-            <h2 class="text-gold tracking-[0.3em] font-bold mb-2">BEM-VINDO À EXPERIÊNCIA PREMIUM</h2>
-            <h1 class="text-6xl md:text-8xl font-black mb-6 italic">DOCORTE <span class="text-white font-normal not-italic">BARBEARIA</span></h1>
-            <p class="max-w-2xl mx-auto text-gray-300 mb-8 text-lg">Estilo, qualidade e atendimento profissional.</p>
-            <button onclick="abrirModal('Geral')" class="btn-premium px-10 py-4 rounded-md text-lg inline-block">
-                ESCOLHER MEU CORTE
-            </button>
+    <section class="h-[60vh] flex items-center justify-center text-center px-4 pt-20" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1474&auto=format&fit=crop'); background-size: cover; background-position: center;">
+        <div data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-black mb-4">ESTILO & <span class="text-yellow-500">DOMÍNIO</span></h1>
+            <p class="text-gray-400 max-w-lg mx-auto">Confira nossa tabela de preços e agende seu horário online.</p>
         </div>
     </section>
 
     <section class="py-20 container mx-auto px-6">
-        <div class="text-center mb-16" data-aos="fade-down">
-            <h2 class="text-4xl font-bold inline-block border-b-4 border-gold pb-2">NOSSOS SERVIÇOS</h2>
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="card-servico p-6 rounded-lg flex justify-between items-center" onclick="abrirModal('Corte Completo', '35')">
+                <div>
+                    <h3 class="text-xl font-bold">Corte Completo</h3>
+                    <p class="text-gray-500 text-sm italic underline text-yellow-500">Agendar Agora</p>
+                </div>
+                <div class="text-2xl font-black text-yellow-500">R$ 35</div>
+            </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="card-servico p-8 rounded-xl text-center" onclick="abrirModal('Corte Completo')">
-                <i class="fa-solid fa-scissors text-gold text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-2">Corte Completo</h3>
-                <p class="text-3xl font-black text-gold">R$ 35</p>
+            <div class="card-servico p-6 rounded-lg flex justify-between items-center" onclick="abrirModal('Degradê', '25')">
+                <div>
+                    <h3 class="text-xl font-bold">Degradê</h3>
+                    <p class="text-gray-500 text-sm italic underline text-yellow-500">Agendar Agora</p>
+                </div>
+                <div class="text-2xl font-black text-yellow-500">R$ 25</div>
             </div>
-            <div class="card-servico p-8 rounded-xl text-center" onclick="abrirModal('Degradê')">
-                <i class="fa-solid fa-razor text-gold text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-2">Degradê</h3>
-                <p class="text-3xl font-black text-gold">R$ 25</p>
+
+            <div class="card-servico p-6 rounded-lg flex justify-between items-center" onclick="abrirModal('Navalhado', '30')">
+                <div>
+                    <h3 class="text-xl font-bold">Navalhado</h3>
+                    <p class="text-gray-500 text-sm italic underline text-yellow-500">Agendar Agora</p>
+                </div>
+                <div class="text-2xl font-black text-yellow-500">R$ 30</div>
             </div>
-            <div class="card-servico p-8 rounded-xl text-center" onclick="abrirModal('Navalhado')">
-                <i class="fa-solid fa-user-tie text-gold text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-2">Navalhado</h3>
-                <p class="text-3xl font-black text-gold">R$ 30</p>
+
+            <div class="card-servico p-6 rounded-lg flex justify-between items-center" onclick="abrirModal('Luzes', '60')">
+                <div>
+                    <h3 class="text-xl font-bold">Luzes</h3>
+                    <p class="text-gray-500 text-sm italic underline text-yellow-500">Agendar Agora</p>
+                </div>
+                <div class="text-2xl font-black text-yellow-500">R$ 60</div>
             </div>
-            <div class="card-servico p-8 rounded-xl text-center" onclick="abrirModal('Luzes')">
-                <i class="fa-solid fa-bolt text-gold text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-2">Luzes</h3>
-                <p class="text-3xl font-black text-gold">R$ 60</p>
+
+            <div class="card-servico p-6 rounded-lg flex justify-between items-center" onclick="abrirModal('Platinado', '80')">
+                <div>
+                    <h3 class="text-xl font-bold">Platinado</h3>
+                    <p class="text-gray-500 text-sm italic underline text-yellow-500">Agendar Agora</p>
+                </div>
+                <div class="text-2xl font-black text-yellow-500">R$ 80</div>
             </div>
-            <div class="card-servico p-8 rounded-xl text-center" onclick="abrirModal('Platinado')">
-                <i class="fa-solid fa-crown text-gold text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-2">Platinado</h3>
-                <p class="text-3xl font-black text-gold">R$ 80</p>
+
+            <div class="card-servico p-6 rounded-lg flex justify-between items-center" onclick="abrirModal('Barba', '15')">
+                <div>
+                    <h3 class="text-xl font-bold">Barba</h3>
+                    <p class="text-gray-500 text-sm italic underline text-yellow-500">Agendar Agora</p>
+                </div>
+                <div class="text-2xl font-black text-yellow-500">R$ 15</div>
             </div>
-            <div class="card-servico p-8 rounded-xl text-center" onclick="abrirModal('Barba')">
-                <i class="fa-solid fa-mustache text-gold text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-2">Barba</h3>
-                <p class="text-3xl font-black text-gold">R$ 15</p>
+
+            <div class="card-servico p-6 rounded-lg flex justify-between items-center lg:col-start-2" onclick="abrirModal('Sobrancelha', '10')">
+                <div>
+                    <h3 class="text-xl font-bold">Sobrancelha</h3>
+                    <p class="text-gray-500 text-sm italic underline text-yellow-500">Agendar Agora</p>
+                </div>
+                <div class="text-2xl font-black text-yellow-500">R$ 10</div>
             </div>
-            <div class="card-servico p-8 rounded-xl text-center" onclick="abrirModal('Sobrancelha')">
-                <i class="fa-solid fa-eye text-gold text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-2">Sobrancelha</h3>
-                <p class="text-3xl font-black text-gold">R$ 10</p>
-            </div>
-            <div class="bg-gold p-8 rounded-xl text-center flex flex-col justify-center items-center card-servico" onclick="abrirModal('Combo VIP')">
-                <h3 class="text-black font-black text-xl mb-2">COMBO VIP</h3>
-                <p class="text-black text-sm mb-4">Corte + Barba + Sobrancelha</p>
-                <span class="bg-black text-gold px-4 py-1 rounded text-lg font-bold">AGENDAR</span>
-            </div>
+
         </div>
     </section>
-
-    <section class="py-20 bg-[#050505]">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-12" data-aos="fade-up">GALERIA DE CORTES</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=400" class="rounded-lg gallery-img" alt="Corte">
-                <img src="https://images.unsplash.com/photo-1599351431247-f579338389b1?q=80&w=400" class="rounded-lg gallery-img" alt="Corte">
-                <img src="https://images.unsplash.com/photo-1622286332618-f28020ee7158?q=80&w=400" class="rounded-lg gallery-img" alt="Corte">
-                <img src="https://images.unsplash.com/photo-1593702295094-ade34450a88f?q=80&w=400" class="rounded-lg gallery-img" alt="Corte">
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-black border-t border-zinc-800 py-12 px-6 text-center">
-        <h3 class="text-2xl font-black mb-2">DO<span class="text-gold">CORTE</span></h3>
-        <p class="text-gray-500 mb-4">© 2026 DOCORTE Barbearia. (66) 9661-2414</p>
-    </footer>
 
     <div id="modalAgendamento" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
-        <div class="bg-[#141414] border border-gold w-full max-w-md rounded-2xl p-8 shadow-2xl relative">
-            <button onclick="fecharModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-2xl">&times;</button>
-            
-            <h3 class="text-2xl font-bold text-gold mb-6 text-center">AGENDAR <span id="servicoNome"></span></h3>
-            
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Escolha o Dia</label>
-                    <input type="date" id="dataAgendamento" class="w-full p-3 rounded-lg outline-none focus:border-gold transition">
-                </div>
+        <div class="bg-[#1a1a1a] border border-yellow-600/50 w-full max-w-sm rounded-xl p-8 relative">
+            <button onclick="fecharModal()" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <h3 class="text-xl font-bold mb-1">Agendar: <span id="txtServico" class="text-yellow-500"></span></h3>
+            <p id="txtPreco" class="text-gray-400 text-sm mb-6"></p>
 
-                <div>
-                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Escolha o Horário</label>
-                    <select id="horaAgendamento" class="w-full p-3 rounded-lg outline-none focus:border-gold transition">
-                        </select>
-                </div>
+            <label class="block text-xs text-gray-500 mb-1 uppercase font-bold">Selecione o Dia:</label>
+            <input type="date" id="campoData" class="w-full p-3 rounded mb-4">
 
-                <button onclick="finalizarAgendamento()" class="btn-premium w-full py-4 rounded-lg mt-6 text-lg">
-                    CONFIRMAR NO WHATSAPP
-                </button>
-            </div>
+            <label class="block text-xs text-gray-500 mb-1 uppercase font-bold">Horário (08:00 às 20:00):</label>
+            <select id="campoHora" class="w-full p-3 rounded mb-6">
+                </select>
+
+            <button onclick="enviarWhats()" class="btn-premium w-full py-3 rounded uppercase tracking-tighter">Confirmar Agendamento</button>
         </div>
     </div>
 
-    <a href="https://wa.me/556696612414" target="_blank" class="whatsapp-float hover:scale-110 transition">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
-    </a>
+    <footer class="py-10 text-center border-t border-zinc-900 text-gray-600 text-sm">
+        DOCORTE BARBEARIA © 2026 | +55 66 9661-2414
+    </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init();
+        let servicoAtivo = "";
+        let precoAtivo = "";
 
-        let servicoSelecionado = "";
-
-        // Gerar horários das 08:00 às 20:00
-        const selectHora = document.getElementById('horaAgendamento');
-        for(let i = 8; i <= 20; i++) {
-            let hora = i < 10 ? '0'+i : i;
-            let option = `<option value="${hora}:00">${hora}:00</option>`;
-            let optionHalf = `<option value="${hora}:30">${hora}:30</option>`;
-            selectHora.innerHTML += option;
-            if(i !== 20) selectHora.innerHTML += optionHalf;
+        // Popular horários
+        const selectHora = document.getElementById('campoHora');
+        for(let h=8; h<=20; h++){
+            let hh = h < 10 ? '0'+h : h;
+            selectHora.innerHTML += `<option value="${hh}:00">${hh}:00</option>`;
+            if(h < 20) selectHora.innerHTML += `<option value="${hh}:30">${hh}:30</option>`;
         }
 
-        function abrirModal(servico) {
-            servicoSelecionado = servico;
-            document.getElementById('servicoNome').innerText = servico !== 'Geral' ? servico : '';
+        function abrirModal(s, p) {
+            servicoAtivo = s;
+            precoAtivo = p;
+            document.getElementById('txtServico').innerText = s;
+            document.getElementById('txtPreco').innerText = "Valor: R$ " + p;
             document.getElementById('modalAgendamento').style.display = 'flex';
         }
 
@@ -233,28 +191,14 @@
             document.getElementById('modalAgendamento').style.display = 'none';
         }
 
-        function finalizarAgendamento() {
-            const data = document.getElementById('dataAgendamento').value;
-            const hora = document.getElementById('horaAgendamento').value;
+        function enviarWhats() {
+            const data = document.getElementById('campoData').value;
+            const hora = document.getElementById('campoHora').value;
+            if(!data) return alert("Escolha o dia!");
 
-            if(!data) {
-                alert("Por favor, selecione o dia.");
-                return;
-            }
-
-            // Formatação da data para PT-BR
-            const dataFormatada = data.split('-').reverse().join('/');
-            
-            const telefone = "556696612414";
-            const mensagem = encodeURIComponent(
-                `💈 *NOVO AGENDAMENTO - DOCORTE* 💈\n\n` +
-                `✂️ *Serviço:* ${servicoSelecionado}\n` +
-                `📅 *Data:* ${dataFormatada}\n` +
-                `⏰ *Horário:* ${hora}\n\n` +
-                `Gostaria de confirmar minha reserva!`
-            );
-
-            window.open(`https://wa.me/${telefone}?text=${mensagem}`, '_blank');
+            const dBr = data.split('-').reverse().join('/');
+            const msg = encodeURIComponent(`💈 *AGENDAMENTO DOCORTE*\n\n✂️ *Serviço:* ${servicoAtivo}\n💰 *Preço:* R$ ${precoAtivo}\n📅 *Data:* ${dBr}\n⏰ *Hora:* ${hora}\n\nFavor confirmar disponibilidade!`);
+            window.open(`https://wa.me/556696612414?text=${msg}`);
             fecharModal();
         }
     </script>
